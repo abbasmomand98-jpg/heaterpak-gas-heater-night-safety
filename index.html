@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeaterPak — Gas Heater Night Safety Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">H</span> HeaterPak</div>
+  <p class="tagline">Warm room. Silent gas. — gas heater night safety checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — the person and household figures are invented for this UX concept demo, and the risk score is a design sample, not medical or official advice. No score makes sleeping with a burning gas, coal or wood heater safe. Unofficial concept, not affiliated with OGRA, NDMA, Rescue 1122, SNGPL or SSGC.</p>
+</header>
+
+<nav class="tabs" aria-label="HeaterPak sections">
+  <button id="tab-checker" class="tab-btn active" data-tab="checker">Tonight Checker</button>
+  <button id="tab-plan" class="tab-btn" data-tab="plan">Safe Night Plan</button>
+  <button id="tab-emergency" class="tab-btn" data-tab="emergency">Signs &amp; Emergency</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <section class="card" id="section-checker">
+    <p class="eyebrow">TONIGHT CHECKER — BEFORE YOU SLEEP · SAMPLE SCORING</p>
+    <h2>Warm room. Silent gas.</h2>
+    <p class="hint">December cold, sealed windows, heater on low all night — that is how carbon monoxide kills. It is colourless and odourless, made when gas, coal or wood burns without enough oxygen. Tick tonight's setup and see the risk before anyone sleeps.</p>
+    <div id="factor-list"></div>
+    <div class="verify-row">
+      <button id="check-btn">Check tonight</button>
+    </div>
+    <div id="check-result"></div>
+    <p id="check-summary" class="hint"></p>
+    <div class="alert risk"><strong>NEVER SLEEP WITH IT BURNING</strong><p>OGRA's advice is plain: never leave a gas heater running when you go to bed. Keep rooms well ventilated — fresh air in, fumes out — and service your heater. NDMA's winter advisory (2 Dec 2026) says avoid gas heaters, coal, wood and generators in poorly ventilated or enclosed spaces.</p></div>
+    <div class="alert warn"><strong>DECEMBER 2026, ALREADY</strong><p>13 Dec 2026, a Murree hotel: one man died and others were hospitalised after suspected gas-heater suffocation (Rescue 1122). 15 Dec 2026, Neelum Valley: two young men died of suspected suffocation after burning coal/heater material in a closed, unventilated room.</p></div>
+  </section>
+
+  <section class="card" id="section-plan" style="display:none">
+    <p class="eyebrow">SAFE NIGHT PLAN — PRE-HEAT, THEN OFF · SAMPLE COSTS</p>
+    <h2>Pre-heat. Heater off. Blanket on.</h2>
+    <p class="hint">The safer night plan: pre-heat the room 30 minutes before bed while you are awake and the room is ventilated, then heater OFF at the valve before sleep, and an extra blanket. What does electric warmth cost instead? Sample figures below — energy charge only.</p>
+    <div class="verify-row">
+      <label>Appliance watts (W)
+        <input id="plan-watts" type="number" min="0" step="1" value="100">
+      </label>
+      <label>Hours per night
+        <input id="plan-hours" type="number" min="0" step="0.5" value="8">
+      </label>
+      <label>Nights
+        <input id="plan-nights" type="number" min="0" step="1" value="30">
+      </label>
+      <label>Rate (Rs/unit, energy only)
+        <input id="plan-rate" type="number" min="0" step="0.01" value="13.01">
+      </label>
+      <button id="plan-btn">Work it out</button>
+    </div>
+    <div id="plan-result"></div>
+    <p id="plan-summary" class="hint"></p>
+    <h3>Sample comparison — blanket vs room heater</h3>
+    <div id="compare-list"></div>
+    <div class="alert ok"><strong>IMRAN SHEIKH, 36, RAWALPINDI (SAMPLE)</strong><p>Imran, his wife and two children seal the bedroom windows against the cold and leave the gas heater on low all night. HeaterPak scores that night 100/100 — DO NOT SLEEP — and swaps it for: pre-heat 30 minutes, heater off at the valve, extra blanket. A 100W electric blanket for 8 hours is 0.8 units a night.</p></div>
+    <p class="hint">Sample rate: protected 101–200 units at Rs 13.01/unit energy charge (NEPRA S.R.O. 279(I)/2026, Dec 2026 context). Energy only — excludes fixed charge, taxes and adjustments. Check your own bill.</p>
+  </section>
+
+  <section class="card" id="section-emergency" style="display:none">
+    <p class="eyebrow">SIGNS &amp; EMERGENCY — KNOW THEM BEFORE TONIGHT</p>
+    <h2>Headache? Get into fresh air.</h2>
+    <p class="hint">Carbon monoxide warning signs — and the steps that save lives. If in doubt, treat it as an emergency.</p>
+    <h3>Warning signs</h3>
+    <div id="signs-list"></div>
+    <h3>What to do</h3>
+    <div id="emergency-list"></div>
+    <h3>Helplines</h3>
+    <div id="helplines-list"></div>
+    <div class="alert risk"><strong>SMELL GAS?</strong><p>No matches, no light switches. Open doors and windows, close the main valve if it is safe, and call the gas helpline 1199 (SNGPL/SSGC). Anyone drowsy, confused, breathless, fainted or who won't wake: fresh air and Rescue 1122.</p></div>
+    <div class="alert warn"><strong>LOAD-SHEDDING TRAP</strong><p>When gas pressure drops or load-shedding starts, the flame can die while the knob stays open — then gas returns unburned. OGRA: switch heaters and stoves off during gas load-shedding or low pressure.</p></div>
+  </section>
+
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · HEATER QUIZ</p>
+    <h2>Spot the trap. Before you sleep.</h2>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 means the winter myths cannot fool you.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>Safe night checklist — 6 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <h3>The grounded facts, in one place</h3>
+    <div id="facts-strip"></div>
+    <div class="alert ok"><strong>WARM ROOM. SAFE NIGHT.</strong><p>Pre-heat while awake, ventilate, heater off at the valve, extra blanket. Four habits before anyone sleeps.</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>HeaterPak is an unofficial UX concept by Muhammad Abbas Khan — not affiliated with OGRA, NDMA, Rescue 1122, SNGPL or SSGC. The person and household figures are sample data; the risk score is a design sample, not medical or official advice; safety guidance follows OGRA/NDMA advice checked 18 Dec 2026.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
